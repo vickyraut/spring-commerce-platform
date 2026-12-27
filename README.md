@@ -61,7 +61,7 @@ Expect `201 Created` with the saved product. Then try the search URL above.
 
 On macOS or Linux, use `./mvnw test`.
 
-Known issue in this snapshot. The user PUT endpoint can overwrite omitted fields with `null`. The test that expects those fields to be preserved currently fails.
+The user PUT endpoint updates supplied, non-null fields and preserves existing values for omitted fields, including address fields.
 
 ## Roadmap
 

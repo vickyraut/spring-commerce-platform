@@ -72,20 +72,6 @@ public class UserServiceImpl implements UserService {
                 }).orElse(false);
     }
 
-    private void updateAddress(User user, AddressDTO incoming) {
-        Address address = user.getAddress();
-        if (address == null) {
-            address = new Address();
-            user.setAddress(address);
-        }
-
-        if (incoming.getStreet() != null) address.setStreet(incoming.getStreet());
-        if (incoming.getCity() != null) address.setCity(incoming.getCity());
-        if (incoming.getState() != null) address.setState(incoming.getState());
-        if (incoming.getCountry() != null) address.setCountry(incoming.getCountry());
-        if (incoming.getZip() != null) address.setZip(incoming.getZip());
-    }
-
     @Override
     public String deleteUser(Long id) {
         Optional<User> user = userRepository.findById(id);
@@ -106,10 +92,18 @@ public class UserServiceImpl implements UserService {
     }
 
     private void updateUserFromUserRequest(User user, UserRequest userRequest) {
-        user.setFirstName(userRequest.getFirstName());
-        user.setLastName(userRequest.getLastName());
-        user.setEmail(userRequest.getEmail());
-        user.setPhone(userRequest.getPhone());
+        if (userRequest.getFirstName() != null) {
+            user.setFirstName(userRequest.getFirstName());
+        }
+        if (userRequest.getLastName() != null) {
+            user.setLastName(userRequest.getLastName());
+        }
+        if (userRequest.getEmail() != null) {
+            user.setEmail(userRequest.getEmail());
+        }
+        if (userRequest.getPhone() != null) {
+            user.setPhone(userRequest.getPhone());
+        }
 
         AddressDTO incoming = userRequest.getAddress();
         if (incoming != null) {
@@ -118,11 +112,21 @@ public class UserServiceImpl implements UserService {
                 address = new Address();
                 user.setAddress(address);
             }
-            address.setStreet(incoming.getStreet());
-            address.setCity(incoming.getCity());
-            address.setState(incoming.getState());
-            address.setCountry(incoming.getCountry());
-            address.setZip(incoming.getZip());
+            if (incoming.getStreet() != null) {
+                address.setStreet(incoming.getStreet());
+            }
+            if (incoming.getCity() != null) {
+                address.setCity(incoming.getCity());
+            }
+            if (incoming.getState() != null) {
+                address.setState(incoming.getState());
+            }
+            if (incoming.getCountry() != null) {
+                address.setCountry(incoming.getCountry());
+            }
+            if (incoming.getZip() != null) {
+                address.setZip(incoming.getZip());
+            }
         }
     }
 
